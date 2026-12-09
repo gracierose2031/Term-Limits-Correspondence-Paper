@@ -1,0 +1,9 @@
+model,term,estimate,std_error,n
+Table 3 (1) log seniority,termlimited,-0.2266618462278427,0.02747710563529073,11109
+Table 3 (1) log seniority,log_seniority,0.31066331918148893,0.036867662257258745,11109
+Table 3 (2) seniority FE,termlimited,-0.09383153324673604,0.031192114182612335,11109
+Table 3 (3) cohort-year FE,termlimited,-0.08679267839876356,0.03346602325566216,11109
+Table A.3 (1) lifetime ban,termlimited,-0.1868818045846275,0.03692546970716715,11109
+Table A.3 (1) lifetime ban,lifelimitXtermlimited,-0.12577664027101104,0.05695633640022234,11109
+"Table A.3 (4) cumulative ban (CA, OK)",termlimited,-0.23264554331286885,0.03068859583065877,11109
+"Table A.3 (4) cumulative ban (CA, OK)",termlimited_x_ok_ca,-0.06634792214104446,0.0758950271344149,11109

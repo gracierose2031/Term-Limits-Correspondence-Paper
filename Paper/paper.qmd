@@ -1,0 +1,158 @@
+---
+title: "Correspondence: How Do Electoral Incentives Affect Legislator Behavior? Evidence from U.S. State Legislatures, A Reanalysis and Discussion"
+author: "Gracie Rose"
+abstract: |
+  There is a branch of literature that questions the effect of electoral incentives on politicians’ behavior. Fouirnaies and Hall (2022) find that term-limited U.S. state legislators become less productive in their final term and attribute it to the loss of electoral incentives. In this paper, I reproduce their main results and test this mechanism with an addition of my own. Using election data included in their replication package, I identify that many termed-out legislators ran for the other legislative chamber and therefore continue to face electoral consequences. At least 16.5% did so, but the authors group them with leavers who no longer have electoral incentives. The original article also misclassifies California as a state where termed-out legislators could not run for the other chamber, but that was not true during the period of their study. Legislators who kept running became less productive in their final term, and the difference is not statistically significant between them and those who left completely. This suggests that electoral incentives appear to explain only part of the final-term decline.
+
+
+format:
+  pdf:
+    documentclass: article
+    fontsize: 12pt
+    linestretch: 2          
+    geometry: margin=1in    
+    number-sections: false
+    fig-pos: "H"            
+    include-in-header:
+      text: |
+        \usepackage{float}
+bibliography: references.bib
+nocite: |
+  @fouirnaies2022, @fouirnaies2021data, @klarner2013, @lao2012, @berge2018, @barro1973, @besley2006
+execute:
+  echo: false     
+  warning: false
+  message: false
+---
+
+```{r setup}
+library(here)
+library(readr)
+library(dplyr)
+library(knitr)
+
+t2    <- read_csv(here("Output", "Tables", "table2.csv"), show_col_types = FALSE)
+rob   <- read_csv(here("Output", "Tables", "robustness.csv"), show_col_types = FALSE)
+split <- read_csv(here("Output", "Tables", "split_test.csv"), show_col_types = FALSE)
+
+f2  <- function(x) sprintf("%.2f", x)
+sel <- function(df, ...) filter(df, ...)
+```
+
+\newpage
+
+# Introduction
+
+Does having an election on the horizon make politicians work harder? Studies in the world of democratic accountability show that the prospect of facing voters disciplines elected officials (Barro 1973; Besley 2006), but testing this is difficult because politicians who keep winning elections are not the same as those who do not. By studying 14 term-limited U.S. state legislatures, Fouirnaies and Hall (2022; hereafter FH) compare each legislator's productivity in their final term due to term limits to their own productivity in earlier terms, relative to colleagues serving at the same time. They find that termed-out legislators cast fewer floor votes, sponsor fewer bills, and are less active on committees. They interpret this decline as evidence that electoral incentives shape state legislators’ effort, even though they have less attention on them from voters than statewide and national politicians.
+
+This interpretation comes from the assumption that the final term removes electoral incentives, but FH acknowledge that this is not true for all members: some termed-out legislators run for other offices, including the other chamber of their own legislature, and therefore continue to face voters. They argue that this makes their estimate a lower bound, but they do not measure how many termed-out legislators run again or examine how those who do behave. These legislators allow for a direct test of the mechanism FH proposes. If losing electoral incentives drives the final-term decline, termed-out legislators who are about to face voters again should decline less than those who are leaving.
+
+I conduct this test by first reproducing FH’s main results from their replication data and then linking each termed-out legislator to later state legislative elections using data already included in the replication package. I find that at least 16.5% of termed-out legislators ran for the other chamber at the next election and FH’s indirect test of this issue misclassifies California. They count the state as one where termed-out legislators are unable to run for the other chamber, but that is not true for the period of their study, and instead termed-out state legislators were free to run for the state Senate. I also find that termed-out legislators who ran for the other chamber became less productive in their final term, by 0.19 standard deviations compared to 0.25 for those who left, and the difference is not statistically significant. Finally, I conduct a simulation calibrated to FH’s data which shows that the comparison between runners and leavers is powerful enough to detect a large difference, so the result rules out the possibility that running for office kept legislators from declining in productivity. These findings do not negate FH’s main result that there is a decline in productivity in the final term. They suggest instead that the loss of electoral incentives can explain only part of it.
+
+# The Original Study
+
+FH ask whether elections shape legislators’ behavior even in settings where voters pay little attention and know little about their representatives. They study U.S. state legislatures with term limits which creates a final term in which legislators cannot seek reelection to the same chamber. Their data covers 14 state houses and 2 state senates, roughly 780,000 bills, and more than 16 million roll-call votes, from 1991 to 2016, though the coverage range varies by state. They measure legislative productivity with an index that combines the share of floor votes a legislator casts, the number of bills they sponsor, and their committee positions (considering both number and role), standardized to have a mean of zero and a standard deviation of one.
+
+The central problem they must address is that legislators who reach their final term are not the same as the legislators who do not. They have won repeated elections, and FH show that voters tend to reelect more productive legislators. Comparing final-term legislators to the others would confound the effect of losing electoral incentives with selection on productivity. FH address this with an individual-level difference-in-differences design. Legislator fixed effects compare each legislator to themself in earlier terms, and chamber-session fixed effects compare their change to the change among their colleagues serving in the same chamber at the same time.
+
+FH find that legislators who are termed out have productivity that falls by 0.24 standard deviations in their final term. Termed-out legislators cast about 2.7 percentage points fewer floor votes, sponsor between 1.3 and 1.6 fewer bills, and score 0.3 points lower on the committee index. Because termed-out legislators are always the most senior members of their chamber, the comparison could partly reflect differences in experience rather than incentives. FH take this into account and find that the effect persists when it is accounted for in several ways, though it shrinks to 0.09 when using a more flexible control for seniority using comparisons across states with different term limits. FH interpret the decline as the effect of removing electoral incentives and conclude that elections determine how legislators perform even where voters pay little attention. 
+
+# Replication
+
+I reproduce FH’s productivity results from the analysis dataset in their replication package, using R and the fixest package (Bergé 2018) with the same specifications and standard error corrections. All of the results I reproduce match the published ones (Table 1). This includes the main estimate in Table 2 under chamber-session and chamber-party-session fixed effects; the effects on each component of the index in Table 4; the productivity-by-term patterns in Figure 1; the seniority robustness checks in columns 1 through 3 of Table 3; and the heterogeneity results in columns 1 and 4 of Appendix Table A.3. I am unable to reproduce column 4 of Table 3, which matches termed-out legislators to legislators in New York and Texas, because its input file was not included in the replication package.
+
+```{r tbl-replication}
+#| tbl-cap: "Replication of the Main Results"
+
+kable(
+  tibble(
+    Result = c("Table 2, col. 1", "Table 2, col. 2",
+               "Table 3, col. 1 (log seniority)",
+               "Table 3, col. 2 (seniority FE)",
+               "Table 3, col. 3 (cohort-year FE)"),
+    Published = c("-0.24 (0.03)", "-0.24 (0.03)", "-0.23 (0.03)",
+                  "-0.09 (0.03)", "-0.09 (0.03)"),
+    Replication = c(
+      sprintf("%s (%s)", f2(t2$estimate[1]), f2(t2$std_error[1])),
+      sprintf("%s (%s)", f2(t2$estimate[2]), f2(t2$std_error[2])),
+      with(sel(rob, model == "Table 3 (1) log seniority", term == "termlimited"),
+           sprintf("%s (%s)", f2(estimate), f2(std_error))),
+      with(sel(rob, model == "Table 3 (2) seniority FE", term == "termlimited"),
+           sprintf("%s (%s)", f2(estimate), f2(std_error))),
+      with(sel(rob, model == "Table 3 (3) cohort-year FE", term == "termlimited"),
+           sprintf("%s (%s)", f2(estimate), f2(std_error))))
+  ),
+  booktabs = TRUE
+)
+```
+
+# Termed-Out Legislators Who Run for Another Office
+
+FH recognize that being termed out does not remove electoral incentives for everyone. Some termed-out legislators run for other offices, including in the other chamber of their own legislature. FH argue that this makes their estimates a lower bound on the effect of removing electoral incentives (Fouirnaies and Hall 2022, 672). They include a footnote that state legislators rarely run for the U.S. House, and their Appendix Table A.3 shows a somewhat larger effect for California and Oklahoma which FH claim are states where termed-out legislators cannot run for the other chamber. They do not show how many termed-out legislators run for the other chamber, or whether the legislators who do behave differently in their final term. Both of these questions can be addressed using the data that is in their replication package.
+
+## Measuring who runs
+
+FH build their legislator panel from Klarner’s State Legislative Election Returns (Klarner et al. 2013), updated through 2016, which record every candidate in every state house and state senate election. Because the identifiers for the legislators in FH’s data are the same as the candidate identifiers in this file, each termed-out legislator can be matched to later elections. For each of the 2,255 termed-out legislators, I identify the election of their final term and code them as having run for the other chamber if they appear as a candidate for the other chamber during the next election. 
+
+In total, I determine that 372 termed-out legislators (16.5%) ran for the other chamber at the next election, nearly all of them house members seeking a state senate seat (though it is important to note that the share of state senators in the dataset is only 5%). The percentage of members seeking another seat varies widely across states, from 0% in Oklahoma (where there is a combined limit for the two chambers) to 38.6% in South Dakota. Also, another 5.3% ran again later for the chamber they had been termed out of, which is possible in states where the ban is not lifetime. This route is far more common than the congressional candidacies FH discuss, which occur at a rate of around 1% (Fouirnaies and Hall 2022, 672).
+
+
+The finding of 16.5% is a lower bound on the share of termed-out legislators who continued running for office. The election file covers only state legislative races, so it misses candidacies for Congress, statewide office, and other local offices. It also records mostly general elections, so it misses legislators who ran for the other chamber but lost in the primary.
+
+## California is not a cumulative-ban state in the sample period
+
+FH’s indirect test relies on their claim that termed-out legislators in California and Oklahoma cannot run for the other chamber. This is true for Oklahoma, where there is a twelve-year limit that counts for both chambers together. However, it is not true for California during FH’s sample period. Proposition 140, adopted in 1990, set separate limits for each chamber: three two-year terms in the Assembly and two four-year terms in the Senate. Proposition 28 replaced these with a combined twelve-year limit in 2012, but only for legislators first elected after June 5, 2012 (California Legislative Analyst’s Office 2012). Since FH’s data for California does not extend past 2014, every termed-out California legislator in their sample had separate limits and could run for the Senate.
+
+The data shows that 17.0% of termed-out California legislators ran for
+the state Senate at the next election, compared with 0% in Oklahoma. Grouping the two states together therefore combines one state where termed-out legislators cannot continue in the legislature with one where they can and many do. When the interaction is estimated separately for each state, the additional final-term decline is −0.11 (SE = 0.10) in Oklahoma and −0.01 (SE = 0.11) in California, compared with −0.07 (SE = 0.08) for the two states pooled. This estimate is in the direction FH’s argument predicts, with a larger decline in the case where the option to continue is truly not there. But the estimates are imprecise, and Oklahoma contributes only 86 termed-out legislators. 
+
+
+## Do runners drop off less?
+
+If the final-term decline in productivity reflects the loss of electoral incentives, then termed-out legislators who ran for the other chamber should decline less than those who left the legislature completely. I test this by splitting FH’s term-limited indicator into separate indicators for runners and leavers while still using the legislator and chamber-session fixed effects with standard errors clustered by legislator used in their model. Before estimating the model, I used simulation to determine how large a difference the test could detect and decided to read a non-significant result as evidence against a large difference instead of treating it as evidence of no difference.
+
+Table 2 reports the results. In their final term, leavers’ productivity falls by 0.25 standard deviations (SE = 0.03), and runners’ falls by 0.19 (SE = 0.06). Runners decline somewhat less, but the gap of 0.06 (SE = 0.06) is not statistically significant, and its 95% confidence interval runs from −0.06 to 0.18. The real standard error is larger than in the simulations, so in practice the test only reliably detects a gap of about 0.17 or more. The results rule out the possibility that runners maintained their productivity, which would require a gap near 0.25, but they cannot rule out a small difference.
+
+
+Looking closer at the components of the index shows where the differences are. Runners and leavers miss a similar share of floor votes (2.82 and 2.67 percentage points, respectively). Runners, however, maintain bill sponsorship mostly (0.21 fewer bills, compared with 1.95 fewer for leavers) and decline less in committee activity (0.18 compared with 0.33 on the committee index). The pattern is consistent with the idea of runners spending time campaigning, which takes them away from floor votes, while keeping up the legislative record that voters in their next race may reward.
+
+There are two caveats that I would like to discuss. The first is that running is a choice. Legislators who decide to run for the other chamber may differ from those who do not in ways that also influence their behavior in their final term, and legislator fixed effects address this only partly. The second is that because the runner measure is a lower bound, some legislators coded as leavers were almost certainly running for offices that the data does not contain. If a share of coded leavers were in fact running, the true gap would equal the observed gap divided by one minus that share, so even if half were actually running, the true gap would be only about 0.13. It also would not change the estimate for runners since all of them did face voters again. That estimate, which shows a substantial decline in productivity among legislators who retained electoral incentives, is the main finding of this section.
+
+```{r tbl-split}
+#| tbl-cap: "Final-Term Change in Productivity, Runners vs. Leavers"
+labels <- c(pc1 = "Productivity index", pct_floorvotes = "Floor votes (%)",
+            sponsored = "Bills sponsored", cmt_index = "Committee index")
+fmt <- function(o, t) with(sel(split, spec == "by group", outcome == o, term == t),
+                           sprintf("%s (%s)", f2(estimate), f2(std_error)))
+kable(
+  tibble(Outcome = labels,
+         Leavers = sapply(names(labels), fmt, t = "tl_leave"),
+         Runners = sapply(names(labels), fmt, t = "tl_run")),
+  booktabs = TRUE
+)
+```
+
+# What the Test Can Detect
+
+The runners-versus-leavers test showed a gap that is not statistically significant between runners and leavers. Whether that result is informative depends on whether the test could have detected a meaningful difference. To answer this, I conducted a simulation by generating data calibrated to FH's data in which the true difference between runners and leavers is known in advance.
+
+Each simulated dataset contains fourteen chambers, one for each state in FH's sample, with term limits of three, four, or six terms matching the distribution across those states. Each legislator's productivity in a term is set as the sum of a fixed legislator effect, a chamber-session shock, and random noise, with their sizes estimated from FH's data. The simulated data is sized to match the real test sample which is about 11,000 legislator-terms with roughly 1,750 termed-out legislators and 285 runners. In each dataset, both groups decline in their final term, with runners declining less than leavers by a chosen gap. For each gap, I generate 300 datasets, conduct the runners-versus-leavers test, and record how often it finds a significant difference.
+
+Figure 1 shows the results. When there is no true gap, the test is significant 6% of the time. It detects a gap of 0.10 standard deviations about two-thirds of the time and a gap of 0.15 about 90% of the time. Because the standard error in the real data is somewhat larger than in the simulation, the real test can reliably detect gaps of about 0.17 or more. If running for office had kept runners from declining in productivity, the gap would be about 0.25, which is within the test's range. This non-significant result rules out the possibility that running for office kept runners from declining in productivity.
+
+![Power of the runners-versus-leavers test: the share of 300 simulated tests that find a significant gap (p < 0.05), by the true gap between runners and leavers. The dashed line marks 80% power and the dotted line marks 5%.](../Output/Figures/sim_power.pdf){#fig-sim-power}
+
+# Discussion and Conclusion
+
+FH’s central finding is upheld, with my reproduction using their replication data showing that termed-out legislators in every group examined, including those who went on to run for the other chamber, become less productive in their final term. What my contribution shows is that their interpretation of that decline was overstated. FH attribute it to the removal of electoral incentives, but if that was the main explanation, legislators who were running for another office should have maintained productivity. Instead, runners declined by 0.19 standard deviations, about three-quarters as much as legislators who left the legislature, and the difference between the groups is not statistically significant. Therefore, the loss of electoral incentives appears to explain at most part of their decline in the final term.
+
+Several other explanations could account for the rest. The first is still electoral, but works differently from the accountability that FH emphasize. Campaigning for a new seat takes time, which could explain why runners miss as many floor votes as leavers while largely maintaining their bill sponsorship. If this is true, then runners are shifting their effort toward a new election where it previously was put into their legislative work. The second possibility is mean reversion. Since more productive legislators are more likely to be reelected, those who reach their final term may have had unusually good earlier terms, and the decrease in productivity at the end of their tenure might be a reversion to their typical level regardless of incentives. The third possible explanation is based on other factors that may be weighing on legislatures when they know it is their final term. Fatigue and preparation for life after the legislature may lead them to spend less time on legislative work. 
+
+These results also complicates FH’s claim that their estimate is a lower bound. While their claim is directionally correct, its importance is modest. At least 16.5% of termed-out legislators ran for the other chamber, a share much greater than the congressional candidates FH discuss. Yet because those legislators also declined in productivity, separating them changes the estimate for leavers only from −0.24 to −0.25. In addition, FH’s own indirect test of this point classified California as a state where termed-out legislators could not move to the other chamber, which was not the case in reality.
+
+My analysis does have limits, one of which being that I do not have complete data including candidacies for Congress, statewide office, local office, and unsuccessful primary campaigns. Also, the decision to run is not randomly assigned. Further work with a more complete test would add these candidacies, which would both clean the comparison group of leavers and increase the test's power. Until that more complete dataset can be built, the safest reading of FH's results is that elections may have an influence on legislators' productivity, but their decline in the final-term is likely due to more than just the loss of electoral accountability.
+
+# References
+
+::: {#refs}
+:::

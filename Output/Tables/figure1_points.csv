@@ -1,0 +1,17 @@
+total_terms,terms_in_office,x,y,n,panel,group
+1,1,0.9970471193669505,-0.39729548727289227,50,(a) Three-term term limits,Never reelected
+2,1,1.0041991421868781,-0.08966151460254698,157,(a) Three-term term limits,Reelected once
+2,2,2.0009634119363513,-0.17693705969243786,131,(a) Three-term term limits,Reelected once
+3,1,0.9994336367543644,0.048892364449153645,310,(a) Three-term term limits,Reelected twice
+3,2,1.9989358789678395,0.16483999454201223,369,(a) Three-term term limits,Reelected twice
+3,3,2.9998050560550835,-0.052835305292118454,357,(a) Three-term term limits,Reelected twice
+1,1,1.0392440106056018,-0.4027282822630763,336,(b) Four-term term limits,Never reelected
+2,1,1.012807143934225,-0.19931681968013537,556,(b) Four-term term limits,Reelected once
+2,2,2.0210207230645003,-0.18282120658753168,339,(b) Four-term term limits,Reelected once
+3,1,1.0085761940042823,-0.10264772347005709,457,(b) Four-term term limits,Reelected twice
+3,2,2.005163050224683,0.1659958739501202,512,(b) Four-term term limits,Reelected twice
+3,3,3.006618427670605,-0.01758287872326357,348,(b) Four-term term limits,Reelected twice
+4,1,0.9986653083278937,-0.06956220526278475,490,(b) Four-term term limits,Reelected 3x
+4,2,1.9909033229651727,0.2872763758951795,585,(b) Four-term term limits,Reelected 3x
+4,3,2.979695596302012,0.2469060684665351,661,(b) Four-term term limits,Reelected 3x
+4,4,3.9726061035898446,-0.03407439708512602,617,(b) Four-term term limits,Reelected 3x
